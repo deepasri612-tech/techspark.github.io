@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechSpark 2027 | College tech fest</title>
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #4C1D95;
+  --background-color: #F5F3FF;
+  --accent-color: #BE185D;
+  --text-color: #1F2937;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--background-color); color: var(--text-color); font-family: var(--body-font); line-height: 1.6; }
+h1, h2, h3 { font-family: var(--heading-font); color: var(--main-color); line-height: 1.2; }
+h2 { font-size: 1.8rem; margin-bottom: 20px; }
+
+header { position: sticky; top: 0; z-index: 10; background: var(--main-color); color: white; }
+.bar { max-width: 960px; margin: auto; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.logo { font-family: var(--heading-font); font-size: 1.3rem; font-weight: bold; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+nav a { color: white; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+section { max-width: 960px; margin: auto; padding: 56px 20px; scroll-margin-top: 90px; }
+.hero { text-align: center; }
+.hero h1 { font-size: clamp(2rem, 7vw, 3.5rem); margin-bottom: 16px; }
+.button { display: inline-block; margin-top: 24px; padding: 14px 28px; background: var(--accent-color); color: white; border-radius: var(--corner); text-decoration: none; font-weight: bold; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 2px; }
+
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 480px; margin: 28px auto 0; }
+.countdown div { background: var(--main-color); color: white; border-radius: var(--corner); padding: 12px 4px; font-size: 0.75rem; }
+.countdown span { display: block; font-family: var(--heading-font); font-size: clamp(1.5rem, 7vw, 2.5rem); font-weight: bold; }
+#started { display: none; margin-top: 28px; font-size: 1.5rem; font-weight: bold; color: var(--accent-color); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.card, .box, details { background: white; border-radius: var(--corner); padding: 20px; }
+.card { text-align: center; transition: transform var(--hover-time); }
+.card:hover { transform: translateY(var(--hover-lift)); }
+.icon { font-size: 2.5rem; }
+
+.timeline { list-style: none; border-left: 4px solid var(--main-color); margin-left: 8px; }
+.timeline li { position: relative; padding: 0 0 24px 24px; }
+.timeline li::before { content: ""; position: absolute; left: -10px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-color); }
+.timeline strong { display: block; color: var(--main-color); font-family: var(--heading-font); }
+
+details { margin-bottom: 12px; }
+summary { cursor: pointer; font-weight: bold; }
+details p { margin-top: 10px; }
+footer { background: var(--main-color); color: white; text-align: center; padding: 24px 20px; }
+
+.fade { opacity: 0; transform: translateY(var(--fade-distance)); transition: opacity var(--fade-time), transform var(--fade-time); }
+.fade.show { opacity: 1; transform: none; }
+
+/* For people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade, .card { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+  <div class="bar">
+    <div class="logo">⚡ TechSpark 2027</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#events">Events</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faqs">FAQs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HERO SECTION -->
+<section class="hero">
+  <h1>One day. Five events. Endless ideas.</h1>
+  <p>📅 20 February 2027, 9 AM<br>📍 College Main Auditorium</p>
+  <div class="countdown" id="countdown">
+    <div><span id="days">0</span>Days</div>
+    <div><span id="hours">0</span>Hours</div>
+    <div><span id="minutes">0</span>Minutes</div>
+    <div><span id="seconds">0</span>Seconds</div>
+  </div>
+  <p id="started" role="status">The event has started!</p>
+  <a class="button" href="#events">View Events</a>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <h2>About TechSpark</h2>
+  <p>TechSpark 2027 is a one-day college tech fest. Code, answer, design, build or play: pick what you enjoy, bring your friends and join in.</p>
+  <p>Organised by: Add details here</p>
+</section>
+
+<!-- EVENTS SECTION -->
+<section id="events">
+  <h2>Events</h2>
+  <div class="cards">
+    <div class="card"><div class="icon">💻</div><h3>Coding Contest</h3><p>Rules: Add details here</p></div>
+    <div class="card"><div class="icon">🧠</div><h3>Quiz</h3><p>Rules: Add details here</p></div>
+    <div class="card"><div class="icon">🎨</div><h3>Poster Design</h3><p>Rules: Add details here</p></div>
+    <div class="card"><div class="icon">🔬</div><h3>Project Expo</h3><p>Rules: Add details here</p></div>
+    <div class="card"><div class="icon">🎮</div><h3>Gaming</h3><p>Rules: Add details here</p></div>
+  </div>
+</section>
+
+<!-- SCHEDULE SECTION -->
+<section id="schedule">
+  <h2>Schedule</h2>
+  <ol class="timeline">
+    <li><strong>9 AM</strong>Inauguration</li>
+    <li><strong>10 AM</strong>Events begin</li>
+    <li><strong>1 PM</strong>Lunch</li>
+    <li><strong>2 PM</strong>Finals</li>
+    <li><strong>4 PM</strong>Prize distribution</li>
+  </ol>
+</section>
+
+<!-- FAQ SECTION -->
+<section id="faqs">
+  <h2>Questions and answers</h2>
+  <details>
+    <summary>When and where is TechSpark 2027?</summary>
+    <p>20 February 2027 at 9 AM, College Main Auditorium.</p>
+  </details>
+  <details>
+    <summary>How do I register?</summary>
+    <p>Add details here</p>
+  </details>
+  <details>
+    <summary>Is there an entry fee?</summary>
+    <p>Add details here</p>
+  </details>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <h2>Contact us</h2>
+  <div class="box">
+    <p>👤 Coordinator: Add details here</p>
+    <p>📞 Phone: Add details here</p>
+    <p>✉️ Email: Add details here</p>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <p>TechSpark 2027 (an imaginary college tech fest)</p>
+</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const EVENT_DATE = "2027-02-20T09:00:00";
+
+// COUNTDOWN
+let timer;
+function updateCountdown() {
+  const left = new Date(EVENT_DATE) - new Date();
+  if (left <= 0) {
+    document.getElementById("countdown").style.display = "none";
+    document.getElementById("started").style.display = "block";
+    clearInterval(timer);
+    return;
+  }
+  const total = Math.floor(left / 1000); // seconds remaining
+  document.getElementById("days").textContent = Math.floor(total / 86400);
+  document.getElementById("hours").textContent = Math.floor(total / 3600) % 24;
+  document.getElementById("minutes").textContent = Math.floor(total / 60) % 60;
+  document.getElementById("seconds").textContent = total % 60;
+}
+timer = setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// FADE IN SECTIONS ON SCROLL
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: FADE_START });
+
+  document.querySelectorAll("section").forEach(function (section) {
+    section.classList.add("fade");
+    observer.observe(section);
+  });
+}
+</script>
+</body>
+</html>
